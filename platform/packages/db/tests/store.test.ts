@@ -630,10 +630,11 @@ describe('the 2026 Christmas party row', () => {
     // what The Cock & Tail holds and said nothing. `create_pending_purchase()` refuses
     // `sold_out` past it, under the social's advisory lock.
     //
-    // **`sales_close_at` is the end of Saturday 5 December**, a week before the party, so the
-    // club has the following week to give the caterer its numbers. Written as midnight on the
-    // 6th because that is the end of the 5th, and `+00` because December is GMT — the window
-    // opens in BST and closes in GMT, so the two ends do not share an offset.
+    // **`sales_close_at` is when the party starts, 19:30 on Saturday 12 December**, since
+    // 6 December 2026. It was the end of Saturday 5 December, a week early so the caterer
+    // could have its numbers. Sales closed there with 37 tickets left, and the club chose to
+    // sell them (`20261206090000`). `+00` because December is GMT. The window opens in BST and
+    // closes in GMT, so the two ends do not share an offset.
     //
     // **`sales_open_at` is still null because that is the switch**, and it stays null until
     // the runbook's step 4. It is deliberately not set by a migration: opening sales is an act
@@ -650,7 +651,7 @@ describe('the 2026 Christmas party row', () => {
       minimum_age: 18,
       capacity: 100,
       sales_open_at: null,
-      sales_close_at: new Date('2026-12-06T00:00:00.000Z'),
+      sales_close_at: new Date('2026-12-12T19:30:00.000Z'),
     });
   });
 
