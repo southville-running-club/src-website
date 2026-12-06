@@ -370,6 +370,32 @@ Then refund it in the Stripe dashboard.
 
 ---
 
+## 4b. If sales close with tickets left, and the club wants to keep selling
+
+**When `sales_close_at` passes, the page says _"Ticket sales have closed"_ on its own.** That
+is the window working, not a fault. To reopen, move the date forward by hand. It takes effect at
+once and needs no deploy:
+
+```sql
+update store.socials
+   set sales_close_at = timestamptz '2026-12-12 19:30+00'
+ where slug = 'christmas-party-2026'
+returning sales_open_at, sales_close_at;
+```
+
+Write the offset explicitly. December is `+00`; a date in BST is `+01`. The new date must be
+later than `sales_open_at`, or a check constraint refuses it.
+
+**This happened on 6 December 2026.** Sales closed at the end of 5 December, as
+`20260914180000` set, with 37 of the 100 tickets left. At Bindal's request they were reopened
+until the party starts, 19:30 on Saturday 12 December.
+`20261206090000_store_christmas_party_2026_sell_until_the_start.sql` records it.
+
+⚠️ **Anybody who buys after the original date is not in the caterer's numbers**, which is why
+the date was a week early. Whoever is on the door finds late buyers at `/admin/events/`.
+
+---
+
 ## Who has bought a ticket
 
 `/admin/events/`, if you hold `src-admin` (or any role carrying `store.ticket.read`).
